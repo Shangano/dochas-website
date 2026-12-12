@@ -1,0 +1,34 @@
+# Pages CMS configuration: lets the client add job descriptions without a developer.
+media:
+  input: vacancies
+  output: /vacancies
+  extensions: [pdf]
+  rename: safe
+  maxsize: 10MB
+
+content:
+  - name: vacancies
+    label: Current vacancies
+    type: file
+    path: data/vacancies.json
+    format: json
+    fields:
+      - name: roles
+        label: Roles shown on the Current Vacancies page
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Job title
+            type: string
+            required: true
+          - name: summary
+            label: Short summary (optional, e.g. location and hours)
+            type: string
+          - name: closing
+            label: Closing date (optional, e.g. 31 January 2027)
+            type: string
+          - name: pdf
+            label: Job description (PDF)
+            type: file
+            required: true

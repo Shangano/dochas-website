@@ -117,11 +117,13 @@
     <h1 style="font-size:clamp(1.9rem,4vw,2.7rem); max-width:20ch;">Current Vacancies</h1>
   </div>
   <div class="wrap" style="padding-bottom:60px;">
-    <p class="lead" style="max-width:62ch; color:var(--ink-soft); font-size:1.02rem;">We don't have any roles listed on this page at the moment.</p>
-    <p style="max-width:62ch;">If you'd like to join Dòchas, please get in touch to register your interest, and we'll let you know as roles become available.</p>
-    <a class="btn btn-primary" href="contact.html">Register your interest</a>
+    <ul class="vacancy-list" id="vacancyList" hidden></ul>
+    <div id="noVacancies">
+      <p class="lead" style="max-width:62ch; color:var(--ink-soft); font-size:1.02rem;">We don't have any roles listed on this page at the moment.</p>
+      <p style="max-width:62ch;">If you'd like to join Dòchas, please get in touch to register your interest, and we'll let you know as roles become available.</p>
+    </div>
+    <a class="btn btn-primary" href="contact.html" id="vacancyContact">Register your interest</a>
   </div>
-
 
 </section>
 </main>
@@ -206,6 +208,25 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){
+  var list=document.getElementById('vacancyList'),none=document.getElementById('noVacancies'),btn=document.getElementById('vacancyContact');
+  if(!list)return;
+  fetch('data/vacancies.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    var roles=((d&&d.roles)||[]).filter(function(r){return r&&r.title&&/^\/?vacancies\/[^?#]+\.pdf$/i.test(r.pdf||'');});
+    if(!roles.length)return;
+    roles.forEach(function(r){
+      var li=document.createElement('li'),h=document.createElement('h2');
+      h.textContent=r.title;li.appendChild(h);
+      if(r.summary){var p=document.createElement('p');p.textContent=r.summary;li.appendChild(p);}
+      if(r.closing){var c=document.createElement('p');c.className='vacancy-closing';c.textContent='Closing date: '+r.closing;li.appendChild(c);}
+      var a=document.createElement('a');a.className='btn btn-primary';a.href=r.pdf.replace(/^\//,'');a.target='_blank';a.rel='noopener';a.textContent='View job description (PDF)';
+      li.appendChild(a);list.appendChild(li);
+    });
+    list.hidden=false;none.hidden=true;btn.textContent='Register your interest in other roles';
+  }).catch(function(){});
+})();
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>

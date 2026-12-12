@@ -762,3 +762,12 @@
   .phone-row input{flex:1; min-width:0;}
   @media (max-width:420px){.phone-row{flex-direction:column;}.phone-row select{flex-basis:auto;}}
   .field select[aria-invalid="true"]{border-color:#B5493C;}
+
+/* Current vacancies list */
+.vacancy-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:18px;max-width:760px;}
+.vacancy-list[hidden],#noVacancies[hidden]{display:none;}
+.vacancy-list li{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);padding:24px 26px;box-shadow:var(--shadow);}
+.vacancy-list h2{margin:0 0 8px;font-size:1.3rem;color:var(--purple-deep);}
+.vacancy-list p{margin:0 0 10px;color:var(--ink-soft);}
+.vacancy-list .vacancy-closing{font-weight:600;color:var(--ink);}
+.vacancy-list .btn{margin-top:6px;}
